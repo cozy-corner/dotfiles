@@ -87,6 +87,11 @@
             "type": "command"
           },
           {
+            "command": "bash \"$HOME/dotfiles/claude/hooks/sync-repo-on-start.sh\"",
+            "timeout": 30,
+            "type": "command"
+          },
+          {
             "command": "bash \"$HOME/dotfiles/claude/hooks/inject-repo-docs.sh\"",
             "type": "command"
           },
