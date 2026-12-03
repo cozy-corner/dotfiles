@@ -169,6 +169,7 @@ require("lazy").setup({
       require("nvim-treesitter").install({
         "bash",
         "css",
+        "csv",
         "diff",
         "fsharp",
         "gleam",
