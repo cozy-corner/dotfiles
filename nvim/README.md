@@ -23,6 +23,10 @@
 | [markdown-preview.nvim](https://github.com/iamcco/markdown-preview.nvim) | ブラウザプレビュー (Mermaid 対応) |
 | [csvview.nvim](https://github.com/hat0uma/csvview.nvim) | CSV テーブル表示 |
 
+## Kotlin の文字列内ハイライト
+
+IntelliJ と同じ `// language=sql` `json` `yaml` `csv` のコメント（大文字小文字は区別しない。`postgresql` は sql 扱い）の直後の文字列を、その言語でハイライトする。クエリは `after/queries/kotlin/injections.scm`。
+
 ## LSP サーバー (Mason)
 
 `lua_ls`, `ts_ls`, `pyright`, `rust_analyzer`, `fsautocomplete`
