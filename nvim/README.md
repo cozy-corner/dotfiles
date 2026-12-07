@@ -10,7 +10,6 @@
 | [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) | parser 管理 (main ブランチ。要 `tree-sitter-cli`) |
 | [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) | ファジーファインダー |
 | [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) | LSP クライアント設定 |
-| [mason.nvim](https://github.com/williamboman/mason.nvim) + mason-lspconfig | LSP サーバー管理 |
 | [nvim-cmp](https://github.com/hrsh7th/nvim-cmp) | 補完エンジン (LSP + パス) |
 | [nvim-tree.lua](https://github.com/nvim-tree/nvim-tree.lua) | ファイルエクスプローラー |
 | [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) | 変更行の表示・hunk 操作・blame |
@@ -27,13 +26,15 @@
 
 IntelliJ と同じ `// language=sql` `json` `yaml` `csv` のコメント（大文字小文字は区別しない。`postgresql` は sql 扱い）の直後の文字列を、その言語でハイライトする。クエリは `after/queries/kotlin/injections.scm`。
 
-## LSP サーバー (Mason)
+## LSP サーバー (Nix)
 
-`lua_ls`, `ts_ls`, `pyright`, `rust_analyzer`, `fsautocomplete`
+`lua_ls`, `ts_ls`, `harper_ls`, `pyright`, `rust_analyzer` — `nix/home.nix` の `home.packages` で入れる。常に有効化する。
 
-## LSP サーバー (Mason 外)
+## LSP サーバー (Nix 外)
 
 `gleam` — LSP は gleam 本体に同梱。`gleam` コマンドがある環境でだけ有効化される (要 `gleam` `erlang` `rebar3`)
+
+`fsautocomplete` — `fsautocomplete` コマンドがある環境でだけ有効化される (要 .NET SDK。nixpkgs 版は PATH 上の dotnet を優先して起動に失敗することがあるため Nix では入れない)
 
 `kotlin_lsp` — JetBrains 公式。`kotlin-lsp` コマンドがある環境でだけ有効化される (要 `kotlin-lsp`)
 

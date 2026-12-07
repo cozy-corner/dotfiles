@@ -20,20 +20,25 @@
     gh
     git-filter-repo
     gleam
+    harper
     herdr
     hunk
     jq
+    lua-language-server
     mise
     neovim
     nightlight
     opencode
     pgcli
     postgresql
+    pyright
     ripgrep
+    rust-analyzer
     tealdeer
     tmux
     tree
     tree-sitter
+    typescript-language-server
     usql
     uv
     vivid

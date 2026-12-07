@@ -122,25 +122,14 @@ if not vim.uv.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- LSP サーバー一覧。optional は必要なツールチェーンがある環境でだけ有効化する
-local lsp_servers = (function()
-  local servers = {
-    "lua_ls",
-    "ts_ls",
-    "harper_ls",
-  }
-  local optional = {
-    fsautocomplete = "dotnet", -- F# LSP は .NET SDK 必須
-    rust_analyzer = "cargo",   -- Rust ツールチェーンが必要
-    pyright = "python3",       -- Python が必要
-  }
-  for server, exe in pairs(optional) do
-    if vim.fn.executable(exe) == 1 then
-      table.insert(servers, server)
-    end
-  end
-  return servers
-end)()
+-- LSP サーバー一覧（実体は nix/home.nix で入れる）
+local lsp_servers = {
+  "lua_ls",
+  "ts_ls",
+  "harper_ls",
+  "pyright",
+  "rust_analyzer",
+}
 
 -- プラグイン設定
 require("lazy").setup({
@@ -416,31 +405,9 @@ require("lazy").setup({
     end,
   },
 
-  -- Mason: LSPサーバー管理
-  {
-    "williamboman/mason.nvim",
-    config = function()
-      require("mason").setup()
-    end,
-  },
-  {
-    "mason-org/mason-lspconfig.nvim",
-    dependencies = { "williamboman/mason.nvim" },
-    config = function()
-      require("mason-lspconfig").setup({
-        ensure_installed = lsp_servers,
-        automatic_enable = false,
-      })
-    end,
-  },
-
   -- LSP設定
   {
     "neovim/nvim-lspconfig",
-    dependencies = {
-      "williamboman/mason.nvim",
-      "mason-org/mason-lspconfig.nvim",
-    },
     config = function()
       local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
@@ -486,9 +453,13 @@ require("lazy").setup({
       -- LSPサーバーを有効化
       vim.lsp.enable(lsp_servers)
 
-      -- gleam の LSP は gleam 本体に同梱で Mason 管理外なので lsp_servers（ensure_installed に渡る）とは別に有効化
+      -- gleam の LSP は gleam 本体に同梱なので lsp_servers とは別に、gleam がある環境でだけ有効化
       if vim.fn.executable("gleam") == 1 then
         vim.lsp.enable("gleam")
+      end
+
+      if vim.fn.executable("fsautocomplete") == 1 then
+        vim.lsp.enable("fsautocomplete")
       end
 
       if vim.fn.executable("kotlin-lsp") == 1 then
