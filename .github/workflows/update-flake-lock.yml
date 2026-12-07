@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   update:
@@ -15,8 +14,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: DeterminateSystems/nix-installer-action@v23
-      - uses: DeterminateSystems/update-flake-lock@v29
-        with:
-          path-to-flake-dir: nix
-          commit-msg: "chore(nix): update flake.lock"
-          pr-title: "chore(nix): update flake.lock"
+      - run: nix flake update --flake nix
+      - name: Commit and push
+        run: |
+          git diff --quiet nix/flake.lock && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(nix): update flake.lock" nix/flake.lock
+          git push
