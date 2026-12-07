@@ -25,6 +25,8 @@ sudo determinate-nixd upgrade              # Nix 本体
 
 更新した `nix/flake.lock` はコミットする。
 
+`flake.lock` は GitHub Actions（`.github/workflows/update-flake-lock.yml`）が毎週月曜に更新し、`main` に直接コミットする。手元では `git pull --ff-only` してから switch する。
+
 ## ロールバック
 
 ```bash
