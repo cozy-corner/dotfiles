@@ -1,6 +1,6 @@
 #!/bin/bash
 # UserPromptSubmit: 合意の記録を毎ターン判断の直前に注入する。AGENTS.md だけでは会話が長くなると効かない。
-trap 'rc=$?; echo "$(date +%FT%T) ${0##*/} exit=$rc" >>"$HOME/.claude/hook-stats.log"' EXIT
+source "$(dirname "${BASH_SOURCE[0]}")/lib/hook-log.sh"
 sid=$(jq -r '.session_id // empty')
 
 [ -n "$sid" ] && echo "この発言で、依頼が済んだ後も判断を縛り続けるものが決まったら、返答の前に ~/.claude/agreements/$sid.md へ「合意: … / 理由: …」で追記する。書く前に確かめる: この文を消したら、後の判断で何が間違うか。何も間違わないなら、作業の指示や、実行すれば済むものは書かない。"

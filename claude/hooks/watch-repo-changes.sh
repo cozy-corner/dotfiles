@@ -2,7 +2,7 @@
 # UserPromptSubmit: 前回のターンから cwd のリポジトリが変わっていれば、変更ファイルを会話に流し込む。
 # 会話の前半で読んだ内容のまま答える、をユーザーの pull や編集のあとにも起こさないため。
 # 初回は記録だけ（SessionStart の最新化が済んでいる）。変更の検知はローカルの状態だけで行い、fetch はしない。
-trap 'rc=$?; echo "$(date +%FT%T) ${0##*/} exit=$rc" >>"$HOME/.claude/hook-stats.log"' EXIT
+source "$(dirname "${BASH_SOURCE[0]}")/lib/hook-log.sh"
 sid=$(jq -r '.session_id // empty')
 [ -n "$sid" ] || exit 0
 root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0

@@ -1,6 +1,6 @@
 #!/bin/bash
 # PreToolUse(Bash): git commit / git push で、追跡外の NG ワード一覧にある文字列が公開リポジトリへ入るのを止める。
-trap 'rc=$?; echo "$(date +%FT%T) ${0##*/} exit=$rc" >>"$HOME/.claude/hook-stats.log"' EXIT
+source "$(dirname "${BASH_SOURCE[0]}")/lib/hook-log.sh"
 list="$HOME/.config/claude/ng-words.txt"
 [ -r "$list" ] || exit 0
 

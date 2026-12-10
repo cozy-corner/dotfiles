@@ -1,7 +1,7 @@
 #!/bin/bash
 # SessionStart: このセッションの合意ファイル ~/.claude/agreements/<session_id>.md の場所と中身を流し込む。
 # session_id は再開(resume)しても変わらないので、再開時も同じファイルが見える。
-trap 'rc=$?; echo "$(date +%FT%T) ${0##*/} exit=$rc" >>"$HOME/.claude/hook-stats.log"' EXIT
+source "$(dirname "${BASH_SOURCE[0]}")/lib/hook-log.sh"
 sid=$(jq -r '.session_id // empty')
 [ -n "$sid" ] || exit 0
 

@@ -2,7 +2,7 @@
 # Stop: 「未確認です」「確認しますか」で答えを終えるのを1回だけ差し戻す。AGENTS.md の規則だけでは守られず、「確認して」の往復が続くため。
 # コードブロック・`…`・「…」・『…』の中は引用とみなして除外する。
 # 語句で見るだけなので、結論を左右するか・読み取りで確かめられるかの判断は差し戻された Claude に任せる。
-trap 'rc=$?; echo "$(date +%FT%T) ${0##*/} exit=$rc" >>"$HOME/.claude/hook-stats.log"' EXIT
+source "$(dirname "${BASH_SOURCE[0]}")/lib/hook-log.sh"
 input=$(cat)
 
 [ "$(jq -r '.stop_hook_active // false' <<<"$input")" = "true" ] && exit 0

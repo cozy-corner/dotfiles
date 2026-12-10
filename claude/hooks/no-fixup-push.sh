@@ -1,6 +1,6 @@
 #!/bin/bash
 # PreToolUse(Bash): 未 push の範囲に fixup! / squash! / amend! のコミットがあるまま git push するのを止める。
-trap 'rc=$?; echo "$(date +%FT%T) ${0##*/} exit=$rc" >>"$HOME/.claude/hook-stats.log"' EXIT
+source "$(dirname "${BASH_SOURCE[0]}")/lib/hook-log.sh"
 input=$(cat)
 cmd=$(jq -r '.tool_input.command // empty' <<<"$input")
 cwd=$(jq -r '.cwd // empty' <<<"$input")

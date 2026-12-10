@@ -3,7 +3,7 @@
 # 「会話の最初に pull せよ」という規則は、読み始めてから pull する、という形で飛ばされたため。
 # default ブランチ上なら pull --ff-only。それ以外（別ブランチ・ff 不可・失敗）は fetch だけして origin/<default> を読ませる。ブランチ切替・stash はしない。
 # 全角文字の直前の変数は ${} で囲む。bash が全角のバイトを変数名に取り込むため。
-trap 'rc=$?; echo "$(date +%FT%T) ${0##*/} exit=$rc" >>"$HOME/.claude/hook-stats.log"' EXIT
+source "$(dirname "${BASH_SOURCE[0]}")/lib/hook-log.sh"
 root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 git -C "$root" remote get-url origin >/dev/null 2>&1 || exit 0
 

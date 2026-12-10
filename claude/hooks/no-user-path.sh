@@ -1,6 +1,6 @@
 #!/bin/bash
 # PreToolUse(Edit|Write|MultiEdit): dotfiles 配下に書くテキストへ /Users/<name> / /home/<name> が入るのを止める。
-trap 'rc=$?; echo "$(date +%FT%T) ${0##*/} exit=$rc" >>"$HOME/.claude/hook-stats.log"' EXIT
+source "$(dirname "${BASH_SOURCE[0]}")/lib/hook-log.sh"
 input=$(cat)
 
 file=$(jq -r '.tool_input.file_path // empty' <<<"$input")
