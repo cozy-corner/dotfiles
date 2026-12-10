@@ -18,6 +18,7 @@
     fd
     fzf
     gh
+    ghq
     git-filter-repo
     gleam
     harper
