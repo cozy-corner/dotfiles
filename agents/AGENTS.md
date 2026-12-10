@@ -18,6 +18,8 @@
 - Before reading any repo for an investigation — including a repo other than the one the session started in — run `git pull --ff-only` in that repo, then read the working tree as usual. If a session-start hook already injected a 「リポジトリの最新化」 block for the starting repo, that repo is done: do not pull again. Pass the same instruction to subagents.
 - If the pull can't bring it to the default branch's latest (on another branch, dirty tree, ff fails), do not switch branches or stash. Run `git fetch` and read `origin/<default-branch>` (`git show origin/main:path`, `git grep <pat> origin/main`) instead; the working-tree tools (LSP, tgrep, rg) would return stale results. This is only for when the pull actually failed — never use `fetch` + `origin/main` as a shortcut in place of a pull that would have succeeded, even when the user says "read the latest main".
 
+- To find other local repositories (related repos, a repo named in an error or PR URL), run `ghq list -p` first; clones live at `$(ghq root)/<host>/<owner>/<repo>` (work repos: host `github-sansan`, the ssh alias). Only repos cloned via ghq appear there.
+
 ## Handoff
 - HANDOFF.md を書く・更新するのは、ユーザーが引き継ぎを頼んだときだけ。既存の HANDOFF.md が古くても、頼まれなければ触らない。
 - 作業状態の引き継ぎメモは、リポジトリのルート直下に `HANDOFF.md` として1枚だけ置く。サブディレクトリには置かない — 次のセッションが探さずに最初に目にする位置に置くため。調査メモのような永続する知識とは別物なので、それらと同じ場所に並べない。
