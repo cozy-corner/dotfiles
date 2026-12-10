@@ -213,7 +213,7 @@ automatically-unhide-macos-hidden-apps = false
 # Physical layout (left to right): MacBook(1) | main LG(2) | sub LG(3)
 [workspace-to-monitor-force-assignment]
 V = [3, 2, 1]  # sub → main → MacBook (Video: YouTube/U-NEXT/DAZN)
-W = [3, 2, 1]  # sub → main → MacBook (Work: Teamflow/Gather)
+W = [3, 1]  # sub → MacBook (Work: Teamflow/Gather). 外付け1枚のときは main LG を飛ばして MacBook
 G = ['built-in retina display']  # MacBook (Google Calendar)
 
 # App to workspace assignments
