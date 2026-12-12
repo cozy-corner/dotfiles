@@ -4,6 +4,8 @@ ln -sf ~/dotfiles/.vimrc ~/.vimrc
 ln -sf ~/dotfiles/.zshrc ~/.zshrc
 ln -sf ~/dotfiles/.tmux.conf ~/.tmux.conf
 ln -sf ~/dotfiles/.gitconfig ~/.gitconfig
+mkdir -p ~/.config/git
+ln -sf ~/dotfiles/git/ignore ~/.config/git/ignore
 ln -sf ~/dotfiles/.ideavimrc ~/.ideavimrc
 mkdir -p ~/.config/nvim
 rm -f ~/.config/nvim/init.vim  # 古い設定を削除
