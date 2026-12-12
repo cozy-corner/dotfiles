@@ -79,3 +79,10 @@ key = "prefix+ctrl+o"
 type = "plugin_action"
 command = "annotate.last-newest"
 description = "review agent's newest reply"
+
+# 赤（blocked）→ 水色（done）の順で agent へ即ジャンプ。どちらも無ければ飛ばない
+[[keys.command]]
+key = "prefix+f"
+type = "shell"
+command = "$HOME/dotfiles/herdr/jump-waiting.sh"
+description = "jump to waiting agent"
