@@ -2,3 +2,7 @@
 *.agreements.md
 AGREEMENTS.md
 .worktrees/
+.vscode/settings.json
+.claude
+kls_database.db
+PR-*-reviews.md
