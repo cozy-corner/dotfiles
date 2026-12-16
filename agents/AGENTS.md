@@ -11,9 +11,6 @@
 - Brief the subagent fully the first time rather than launching, waiting, and re-briefing.
 - Launch independent subagents in a single message with multiple tool uses so they run concurrently.
 
-## Project Onboarding
-- ALWAYS read the project README before starting work on a new task in a repo.
-
 ## Investigation
 - Before reading any repo for an investigation — including a repo other than the one the session started in — run `git pull --ff-only` in that repo, then read the working tree as usual. If a session-start hook already injected a 「リポジトリの最新化」 block for the starting repo, that repo is done: do not pull again. Pass the same instruction to subagents.
 - If the pull can't bring it to the default branch's latest (on another branch, dirty tree, ff fails), do not switch branches or stash. Run `git fetch` and read `origin/<default-branch>` (`git show origin/main:path`, `git grep <pat> origin/main`) instead; the working-tree tools (LSP, tgrep, rg) would return stale results. This is only for when the pull actually failed — never use `fetch` + `origin/main` as a shortcut in place of a pull that would have succeeded, even when the user says "read the latest main".
