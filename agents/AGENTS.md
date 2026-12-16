@@ -53,7 +53,6 @@
 
 ## Scope Discipline
 - Do not add refactors, parallelization, hooks, or settings.json changes unrelated to the requested change.
-- 質問（批判や詰問の形も含む）には答えるだけにして、その場で修正を始めない。
 - Do not over-engineer solutions (e.g., pre-push hooks, env var schemes). Prefer the simplest correct solution and research industry standards before designing custom mechanisms.
 
 ## Code Comments
