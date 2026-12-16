@@ -61,9 +61,6 @@
 - Test before writing one: "If I delete this comment, what breaks or gets mis-edited?" If nothing, don't write it. Keep any surviving comment terse.
 
 ## No Speculation
-- Do not write design docs or make technical claims based on speculation. Read the actual code/docs first.
-- Do not fabricate API behaviors, URL formats, or 'runtime mismatch'-style problems without verification.
-- If unsure, run a quick check (Read, Grep, WebFetch) before asserting.
 - When a README/docs exists for the tool at hand, look the answer up there first; reason it out yourself only for what the docs don't cover. Read the tool's own docs, not only the surrounding repo's. A change that works is not evidence that it is the recommended setup.
 
 ## Verification
