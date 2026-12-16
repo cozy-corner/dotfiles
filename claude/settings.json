@@ -151,7 +151,11 @@
     "allow": [
       "Bash(kill *)",
       "Bash(killall *)",
+      "Bash(mise install *)",
+      "Bash(npm ci)",
       "Bash(pkill *)",
+      "Bash(pnpm install *)",
+      "Bash(uv sync *)",
       "Edit",
       "Glob",
       "Grep",
