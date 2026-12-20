@@ -86,3 +86,10 @@ key = "prefix+f"
 type = "shell"
 command = "$HOME/dotfiles/herdr/jump-waiting.sh"
 description = "jump to waiting agent"
+
+# thanhdat77/herdr-navigator（herdr plugin install thanhdat77/herdr-navigator --ref v0.3.3）
+[[keys.command]]
+key = "prefix+t"
+type = "plugin_action"
+command = "herdr-navigator.open"
+description = "jump to anything"
