@@ -527,6 +527,9 @@ require("lazy").setup({
     end,
   },
 
+  -- herdr-nvim: nvim のコメントを herdr の agent に送る（<leader>a 配下）
+  { "ChmaraX/herdr-nvim", opts = {} },
+
 })
 
 -- Telescopeキーマッピング
@@ -573,6 +576,7 @@ vim.keymap.set('n', '<leader>ons', function() new_from_template('structure') end
 -- Which-keyグループ登録
 local wk = require("which-key")
 wk.add({
+  { "<leader>a", group = "herdr-nvim" },
   { "<leader>f", group = "Find" },
   { "<leader>g", group = "Git" },
   { "<leader>h", group = "Git hunk" },
