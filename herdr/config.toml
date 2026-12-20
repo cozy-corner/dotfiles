@@ -93,3 +93,17 @@ key = "prefix+t"
 type = "plugin_action"
 command = "herdr-navigator.open"
 description = "jump to anything"
+
+# ChmaraX/herdr-nvim（herdr plugin install ChmaraX/herdr-nvim --ref v1.4.0）
+# README の prefix+e / prefix+o は既定の edit_scrollback と annotate.open に当たるため shift 付きにする
+[[keys.command]]
+key = "prefix+shift+e"
+type = "plugin_action"
+command = "chmarax.herdr-nvim.toggle"
+description = "nvim sidebar"
+
+[[keys.command]]
+key = "prefix+shift+f"
+type = "plugin_action"
+command = "chmarax.herdr-nvim.pick-file"
+description = "open file from agent output"
