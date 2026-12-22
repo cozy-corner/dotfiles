@@ -13,4 +13,4 @@
 
 ## Caps / Control の入れ替え
 
-内蔵キーボード（vendor 1452 / product 834）は Karabiner の `simple_modifications` で `caps_lock` ↔ `left_control` を入れ替える。macOS のシステム設定（修飾キー）では入れ替えない。`ignore: true` にすると `jj` ルールが効かないため、`ignore: false` のまま Karabiner 側で入れ替える。
+内蔵キーボード（vendor 1452 / product 834。Mac16,5 は vendor / product ID が 0 で、`identifiers` が `is_keyboard` だけになる）は Karabiner の `simple_modifications` で `caps_lock` ↔ `left_control` を入れ替える。macOS のシステム設定（修飾キー）では入れ替えない。`ignore: true` にすると `jj` ルールが効かないため、`ignore: false` のまま Karabiner 側で入れ替える。
