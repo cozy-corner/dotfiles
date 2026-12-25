@@ -1,6 +1,8 @@
 # emacs key bind
 bindkey -e
 
+# 入れ子のログインシェルでは path_helper が /usr/bin を前に出し、nix-daemon.sh は再実行されない
+export PATH=$HOME/.nix-profile/bin:$PATH
 export PATH=$HOME/.nodebrew/current/bin:$PATH
 export EDITOR=nvim
 
